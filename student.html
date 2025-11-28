@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <script>
+        function showSummary() {
+            // Get the values
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            // Display the summary section
+            document.getElementById("formSection").style.display = "none";
+            document.getElementById("summarySection").style.display = "block";
+
+            // Set summary text
+            document.getElementById("sumName").innerText = name;
+            document.getElementById("sumEmail").innerText = email;
+        }
+
+        function goBack() {
+            document.getElementById("formSection").style.display = "block";
+            document.getElementById("summarySection").style.display = "none";
+        }
+    </script>
+</head>
+
+<body>
+
+<!-- Registration Form -->
+<div id="formSection">
+    <h2>Student Registration Form</h2>
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email"><br><br>
+
+    <button onclick="showSummary()">Next</button>
+</div>
+
+<!-- Summary Page -->
+<div id="summarySection" style="display:none;">
+    <h2>Summary</h2>
+    <p><b>Name:</b> <span id="sumName"></span></p>
+    <p><b>Email:</b> <span id="sumEmail"></span></p>
+
+    <button onclick="goBack()">Back</button>
+</div>
+
+</body>
+</html>
